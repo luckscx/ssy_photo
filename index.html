@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沈书芸小朋友 · 毕业成长相册</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f0e6f6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background: linear-gradient(180deg, #FFF9F0 0%, #FFF0F5 30%, #F8F0FF 70%, #F0F8FF 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            page-break-after: always;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                gap: 0;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+
+        /* 顶部彩虹装饰 */
+        .rainbow-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5mm;
+            background: linear-gradient(90deg, #FF6B6B, #FFA500, #FFD700, #2ECC71, #3498DB, #9B59B6, #FF69B4);
+        }
+
+        .rainbow-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5mm;
+            background: linear-gradient(90deg, #FF69B4, #9B59B6, #3498DB, #2ECC71, #FFD700, #FFA500, #FF6B6B);
+        }
+
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            padding: 7mm 5mm 2mm;
+            position: relative;
+        }
+
+        .header .name {
+            font-family: 'ZCOOL KuaiLe', 'Ma Shan Zheng', cursive;
+            font-size: 30pt;
+            background: linear-gradient(135deg, #FF6B9D, #C44DFF, #6B8BFF, #FF6B9D);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(2px 2px 3px rgba(196, 77, 255, 0.3));
+            letter-spacing: 6px;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header .subtitle {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 10pt;
+            color: #9B59B6;
+            margin-top: 2mm;
+            letter-spacing: 2px;
+        }
+
+        /* 照片网格布局 */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1mm 2mm;
+            padding: 2mm 4mm;
+            position: relative;
+        }
+
+        .photo-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1mm;
+        }
+
+        .photo-shape {
+            width: 62mm;
+            height: 62mm;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .photo-shape img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 形状1: 心形 */
+        .shape-heart {
+            clip-path: polygon(
+                50% 18%,
+                65% 4%, 80% 0%, 95% 4%, 100% 18%,
+                100% 35%, 90% 55%, 75% 70%, 50% 95%,
+                25% 70%, 10% 55%, 0% 35%,
+                0% 18%, 5% 4%, 20% 0%, 35% 4%
+            );
+            border: none;
+        }
+
+        /* 形状2: 菱形 */
+        .shape-diamond {
+            clip-path: polygon(50% 2%, 95% 50%, 50% 98%, 5% 50%);
+        }
+
+        /* 形状3: 花瓣形 */
+        .shape-flower {
+            border-radius: 50% 0 50% 0;
+        }
+
+        /* 形状4: 六边形 */
+        .shape-hexagon {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+
+        /* 形状5: 圆角旋转方块 */
+        .shape-rotated {
+            border-radius: 15%;
+            transform: rotate(15deg);
+        }
+        .shape-rotated img {
+            transform: rotate(-15deg) scale(1.3);
+        }
+
+        /* 形状6: 云朵形 */
+        .shape-cloud {
+            clip-path: ellipse(50% 46% at 50% 50%);
+        }
+
+        /* 形状7: 圆形 */
+        .shape-circle {
+            border-radius: 50%;
+        }
+
+        /* 形状8: 八边形 */
+        .shape-octagon {
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        /* 形状9: 盾牌形 */
+        .shape-shield {
+            clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%);
+        }
+
+        /* 形状10: 树叶形 */
+        .shape-leaf {
+            border-radius: 5% 50% 50% 50%;
+        }
+
+        /* 形状11: 水滴形 */
+        .shape-drop {
+            clip-path: polygon(50% 0%, 85% 35%, 85% 65%, 50% 100%, 15% 65%, 15% 35%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            clip-path: ellipse(45% 50% at 50% 52%);
+        }
+
+        /* 形状12: 椭圆横向 */
+        .shape-oval {
+            border-radius: 50%;
+        }
+
+        /* 照片边框装饰色彩 */
+        .photo-cell:nth-child(1) .photo-shape { border: 3px solid #FF6B9D; }
+        .photo-cell:nth-child(2) .photo-shape { border: 3px solid #FFA500; }
+        .photo-cell:nth-child(3) .photo-shape { border: 3px solid #9B59B6; }
+        .photo-cell:nth-child(4) .photo-shape { border: 3px solid #3498DB; }
+        .photo-cell:nth-child(5) .photo-shape { border: 3px solid #FF69B4; }
+        .photo-cell:nth-child(6) .photo-shape { border: 3px solid #2ECC71; }
+        .photo-cell:nth-child(7) .photo-shape { border: 3px solid #FFD700; }
+        .photo-cell:nth-child(8) .photo-shape { border: 3px solid #E74C3C; }
+        .photo-cell:nth-child(9) .photo-shape { border: 3px solid #1ABC9C; }
+        .photo-cell:nth-child(10) .photo-shape { border: 3px solid #F39C12; }
+        .photo-cell:nth-child(11) .photo-shape { border: 3px solid #8E44AD; }
+        .photo-cell:nth-child(12) .photo-shape { border: 3px solid #E91E63; }
+
+        /* 照片文字信息 */
+        .photo-label {
+            text-align: center;
+        }
+
+        .photo-label .year {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .photo-label .desc {
+            font-size: 7pt;
+            color: #888;
+            margin-top: 0.5mm;
+            line-height: 1.3;
+        }
+
+        
+
+        /* 底部寄语 */
+        .footer {
+            text-align: center;
+            padding: 2mm 10mm 7mm;
+            position: relative;
+        }
+
+        .footer .message {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 10pt;
+            color: #9B59B6;
+            font-weight: 500;
+            line-height: 2;
+        }
+
+        .footer .sign {
+            margin-top: 2mm;
+            font-size: 8pt;
+            color: #bbb;
+            letter-spacing: 1px;
+        }
+
+        /* 散落装饰 */
+        .deco {
+            position: absolute;
+            opacity: 0.2;
+            font-size: 14pt;
+            pointer-events: none;
+        }
+        .deco-1 { top: 26mm; left: 4mm; color: #FFD700; transform: rotate(-15deg); }
+        .deco-2 { top: 55mm; right: 4mm; color: #FF69B4; transform: rotate(10deg); }
+        .deco-3 { top: 130mm; left: 3mm; color: #9B59B6; transform: rotate(5deg); }
+        .deco-4 { top: 190mm; right: 3mm; color: #3498DB; transform: rotate(-8deg); }
+        .deco-5 { bottom: 30mm; left: 5mm; color: #2ECC71; transform: rotate(12deg); }
+        .deco-6 { top: 95mm; right: 5mm; color: #FFA500; transform: rotate(-5deg); }
+        .deco-7 { bottom: 55mm; right: 7mm; color: #FF6B6B; transform: rotate(20deg); }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 顶部底部彩虹条 -->
+        <div class="rainbow-top"></div>
+        <div class="rainbow-bottom"></div>
+
+        <!-- 散落装饰 -->
+        <span class="deco deco-1">🌟</span>
+        <span class="deco deco-2">🦋</span>
+        <span class="deco deco-3">🌸</span>
+        <span class="deco deco-4">☁️</span>
+        <span class="deco deco-5">🌈</span>
+        <span class="deco deco-6">✨</span>
+        <span class="deco deco-7">🎈</span>
+
+        <!-- 标题 -->
+        <div class="header">
+            <div class="name">沈书芸小朋友</div>
+            <div class="subtitle">✿ 从小小的种子，长成一棵大树 · 幼儿园成长纪念 ✿</div>
+        </div>
+
+        <!-- 照片网格 -->
+        <div class="photo-grid">
+            <!-- 第1张 2023 - 心形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-heart">
+                    <img src="pic/2023.jpg" alt="2023">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2023</div>
+                    <div class="desc">小班时光</div>
+                </div>
+            </div>
+
+            <!-- 第2张 2023_1 - 菱形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-diamond">
+                    <img src="pic/2023_1.jpg" alt="2023">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2023</div>
+                    <div class="desc">快乐成长</div>
+                </div>
+            </div>
+
+            <!-- 第3张 2023-2 - 花瓣形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-flower">
+                    <img src="pic/2023-2.jpg" alt="2023">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2023</div>
+                    <div class="desc">美好记忆</div>
+                </div>
+            </div>
+
+            <!-- 第4张 2024 - 六边形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-hexagon">
+                    <img src="pic/2024.jpg" alt="2024">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2024</div>
+                    <div class="desc">中班探索</div>
+                </div>
+            </div>
+
+            <!-- 第5张 2024-2 - 圆角旋转方块 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-rotated">
+                    <img src="pic/2024-2.jpg" alt="2024">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2024</div>
+                    <div class="desc">天天向上</div>
+                </div>
+            </div>
+
+            <!-- 第6张 2025-1 - 云朵形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-cloud">
+                    <img src="pic/2025-1.jpg" alt="2025">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2025</div>
+                    <div class="desc">大班生活</div>
+                </div>
+            </div>
+
+            <!-- 第7张 2025 - 圆形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-circle">
+                    <img src="pic/2025.jpg" alt="2025">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2025</div>
+                    <div class="desc">即将毕业</div>
+                </div>
+            </div>
+
+            <!-- 第8张 2026-1 - 八边形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-octagon">
+                    <img src="pic/2026-1.jpg" alt="2026">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2026</div>
+                    <div class="desc">毕业季</div>
+                </div>
+            </div>
+
+            <!-- 第9张 2026-2 - 盾牌形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-shield">
+                    <img src="pic/2026-2.jpg" alt="2026">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2026</div>
+                    <div class="desc">最美笑容</div>
+                </div>
+            </div>
+
+            <!-- 第10张 2026-3 - 树叶形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-leaf">
+                    <img src="pic/2026-3.jpg" alt="2026">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2026</div>
+                    <div class="desc">收获满满</div>
+                </div>
+            </div>
+
+            <!-- 第11张 2026-4 - 水滴形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-drop">
+                    <img src="pic/2026-4.jpg" alt="2026">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2026</div>
+                    <div class="desc">友谊永存</div>
+                </div>
+            </div>
+
+            <!-- 第12张 2026 - 椭圆形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-oval">
+                    <img src="pic/2026.jpg" alt="2026毕业">
+                </div>
+                <div class="photo-label">
+                    <div class="year">2026</div>
+                    <div class="desc">毕业快乐！🎓</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部寄语 -->
+        <div class="footer">
+            <div class="message">
+                亲爱的书芸，三年时光如彩虹般绚烂<br>
+                愿你带着满满的爱，奔向更美好的明天
+            </div>
+            <div class="sign">—— 幼儿园毕业纪念 · 2026 ——</div>
+        </div>
+    </div>
+</body>
+</html>
