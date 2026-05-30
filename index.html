@@ -31,12 +31,34 @@
 
         .page {
             width: 210mm;
-            height: 297mm;
+            min-height: 297mm;
             background: linear-gradient(180deg, #FFF9F0 0%, #FFF0F5 30%, #F8F0FF 70%, #F0F8FF 100%);
             position: relative;
             overflow: hidden;
             box-shadow: 0 8px 32px rgba(0,0,0,0.15);
             page-break-after: always;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 0;
+            }
+            .page {
+                width: 100vw;
+                min-height: 100vh;
+                box-shadow: none;
+            }
+            .photo-shape {
+                width: 28vw !important;
+                height: 28vw !important;
+            }
+            .photo-grid {
+                padding: 2vw 2vw;
+                gap: 2vw 2vw;
+            }
+            .header .name {
+                font-size: 7vw;
+            }
         }
 
         @media print {
@@ -232,14 +254,44 @@
             color: #555;
         }
 
-        .photo-label .desc {
-            font-size: 7pt;
-            color: #888;
-            margin-top: 0.5mm;
-            line-height: 1.3;
+        /* 照片点击放大 */
+        .photo-shape {
+            cursor: pointer;
+        }
+        .photo-shape:hover {
+            filter: brightness(1.08);
         }
 
-        
+        /* Lightbox 遮罩 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 92vh;
+            border-radius: 12px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+            object-fit: contain;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+            line-height: 1;
+            user-select: none;
+        }
 
         /* 底部寄语 */
         .footer {
@@ -303,134 +355,98 @@
         <div class="photo-grid">
             <!-- 第1张 2023 - 心形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-heart">
+                <div class="photo-shape shape-heart" onclick="openLightbox('pic/2023.jpg')">
                     <img src="pic/2023.jpg" alt="2023">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2023</div>
-                    <div class="desc">小班时光</div>
-                </div>
+                <div class="photo-label"><div class="year">2023</div></div>
             </div>
 
             <!-- 第2张 2023_1 - 菱形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-diamond">
+                <div class="photo-shape shape-diamond" onclick="openLightbox('pic/2023_1.jpg')">
                     <img src="pic/2023_1.jpg" alt="2023">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2023</div>
-                    <div class="desc">快乐成长</div>
-                </div>
+                <div class="photo-label"><div class="year">2023</div></div>
             </div>
 
             <!-- 第3张 2023-2 - 花瓣形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-flower">
+                <div class="photo-shape shape-flower" onclick="openLightbox('pic/2023-2.jpg')">
                     <img src="pic/2023-2.jpg" alt="2023">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2023</div>
-                    <div class="desc">美好记忆</div>
-                </div>
+                <div class="photo-label"><div class="year">2023</div></div>
             </div>
 
             <!-- 第4张 2024 - 六边形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-hexagon">
+                <div class="photo-shape shape-hexagon" onclick="openLightbox('pic/2024.jpg')">
                     <img src="pic/2024.jpg" alt="2024">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2024</div>
-                    <div class="desc">中班探索</div>
-                </div>
+                <div class="photo-label"><div class="year">2024</div></div>
             </div>
 
             <!-- 第5张 2024-2 - 圆角旋转方块 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-rotated">
+                <div class="photo-shape shape-rotated" onclick="openLightbox('pic/2024-2.jpg')">
                     <img src="pic/2024-2.jpg" alt="2024">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2024</div>
-                    <div class="desc">天天向上</div>
-                </div>
+                <div class="photo-label"><div class="year">2024</div></div>
             </div>
 
-            <!-- 第6张 2025-1 - 云朵形 -->
+            <!-- 第6张 2024-5 - 云朵形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-cloud">
+                <div class="photo-shape shape-cloud" onclick="openLightbox('pic/2024-5.jpg')">
+                    <img src="pic/2024-5.jpg" alt="2024">
+                </div>
+                <div class="photo-label"><div class="year">2024</div></div>
+            </div>
+
+            <!-- 第7张 2025-1 - 圆形 -->
+            <div class="photo-cell">
+                <div class="photo-shape shape-circle" onclick="openLightbox('pic/2025-1.jpg')">
                     <img src="pic/2025-1.jpg" alt="2025">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2025</div>
-                    <div class="desc">大班生活</div>
-                </div>
+                <div class="photo-label"><div class="year">2025</div></div>
             </div>
 
-            <!-- 第7张 2025 - 圆形 -->
+            <!-- 第8张 2025 - 八边形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-circle">
+                <div class="photo-shape shape-octagon" onclick="openLightbox('pic/2025.jpg')">
                     <img src="pic/2025.jpg" alt="2025">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2025</div>
-                    <div class="desc">即将毕业</div>
-                </div>
+                <div class="photo-label"><div class="year">2025</div></div>
             </div>
 
-            <!-- 第8张 2026-1 - 八边形 -->
+            <!-- 第9张 2026-1 - 盾牌形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-octagon">
+                <div class="photo-shape shape-shield" onclick="openLightbox('pic/2026-1.jpg')">
                     <img src="pic/2026-1.jpg" alt="2026">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2026</div>
-                    <div class="desc">毕业季</div>
-                </div>
-            </div>
-
-            <!-- 第9张 2026-2 - 盾牌形 -->
-            <div class="photo-cell">
-                <div class="photo-shape shape-shield">
-                    <img src="pic/2026-2.jpg" alt="2026">
-                </div>
-                <div class="photo-label">
-                    <div class="year">2026</div>
-                    <div class="desc">最美笑容</div>
-                </div>
+                <div class="photo-label"><div class="year">2026</div></div>
             </div>
 
             <!-- 第10张 2026-3 - 树叶形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-leaf">
+                <div class="photo-shape shape-leaf" onclick="openLightbox('pic/2026-3.jpg')">
                     <img src="pic/2026-3.jpg" alt="2026">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2026</div>
-                    <div class="desc">收获满满</div>
-                </div>
+                <div class="photo-label"><div class="year">2026</div></div>
             </div>
 
             <!-- 第11张 2026-4 - 水滴形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-drop">
+                <div class="photo-shape shape-drop" onclick="openLightbox('pic/2026-4.jpg')">
                     <img src="pic/2026-4.jpg" alt="2026">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2026</div>
-                    <div class="desc">友谊永存</div>
-                </div>
+                <div class="photo-label"><div class="year">2026</div></div>
             </div>
 
             <!-- 第12张 2026 - 椭圆形 -->
             <div class="photo-cell">
-                <div class="photo-shape shape-oval">
-                    <img src="pic/2026.jpg" alt="2026毕业">
+                <div class="photo-shape shape-oval" onclick="openLightbox('pic/2026.jpg')">
+                    <img src="pic/2026.jpg" alt="2026">
                 </div>
-                <div class="photo-label">
-                    <div class="year">2026</div>
-                    <div class="desc">毕业快乐！🎓</div>
-                </div>
+                <div class="photo-label"><div class="year">2026</div></div>
             </div>
         </div>
 
@@ -443,5 +459,26 @@
             <div class="sign">—— 幼儿园毕业纪念 · 2026 ——</div>
         </div>
     </div>
+
+    <!-- Lightbox 放大查看 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
 </body>
 </html>
